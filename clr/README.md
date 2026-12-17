@@ -12,7 +12,7 @@ compiled to .NET IL with [DotKt](https://github.com/tmyt/dotkt) (`DotKt.Sdk.Mpp`
   submodule. `scripts/fetch-mcu-sources.sh` takes those generated sources from the released
   `material-color-utilities-6.0.0-sources.jar` (Maven Central, SHA-256 pinned) instead of running Gradle;
   the hand-written `material-color-utilities/src/commonMain` comes from this repository. No source is changed.
-- `clrMain`: `dev.drewhamilton.poko.Poko` declared as an inert annotation (no Poko compiler plugin in kotc), so
+- `commonShim` (compiled as common, since common sources cannot see CLR sources): `dev.drewhamilton.poko.Poko` declared as an inert annotation (no Poko compiler plugin in kotc), so
   `ViewingConditions` has identity equality on the CLR.
 - Smoke test: `tests/utilities-smoke` (HCT round trips, contrast, blend, tonal-spot scheme, quantize + score).
 - CI: `.github/workflows/clr.yml` builds, runs the smoke test and publishes the nupkg to the `ci-clr-dotkt` release.

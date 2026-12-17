@@ -15,7 +15,7 @@
 
   <ItemGroup>
     <KotlinCompile Include="$(McuGeneratedSources)**/*.kt;$(MaterialKolorRoot)material-color-utilities/src/commonMain/kotlin/**/*.kt" />
-    <DotKtCommon Include="$(McuGeneratedSources)**/*.kt;$(MaterialKolorRoot)material-color-utilities/src/commonMain/kotlin/**/*.kt" />
+    <DotKtCommon Include="commonShim/kotlin/**/*.kt;$(McuGeneratedSources)**/*.kt;$(MaterialKolorRoot)material-color-utilities/src/commonMain/kotlin/**/*.kt" />
   </ItemGroup>
 
   <Target Name="CheckMcuSources" BeforeTargets="PrepareForBuild">
