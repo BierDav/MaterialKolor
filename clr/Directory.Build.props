@@ -1,0 +1,20 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <IsPackable>false</IsPackable>
+    <BaseOutputPath>$(MSBuildThisFileDirectory)artifacts/bin/$(MSBuildProjectName)/</BaseOutputPath>
+    <BaseIntermediateOutputPath>$(MSBuildThisFileDirectory)artifacts/obj/$(MSBuildProjectName)/</BaseIntermediateOutputPath>
+    <PackageOutputPath>$(MSBuildThisFileDirectory)artifacts/packages/</PackageOutputPath>
+
+    <!-- "DotKtX." + the PascalCase Kotlin root package, as in tmyt/dotktx.compose. -->
+    <DotKtXMaterialKolorUtilitiesName>DotKtX.MaterialKolor.Utilities</DotKtXMaterialKolorUtilitiesName>
+    <MaterialKolorUpstreamVersion>6.0.0</MaterialKolorUpstreamVersion>
+    <DotKtXMaterialKolorVersionSuffix Condition="'$(DotKtXMaterialKolorVersionSuffix)' == ''">dev</DotKtXMaterialKolorVersionSuffix>
+    <DotKtXMaterialKolorVersion>$(MaterialKolorUpstreamVersion)-$(DotKtXMaterialKolorVersionSuffix)</DotKtXMaterialKolorVersion>
+
+    <MaterialKolorRoot>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)../'))</MaterialKolorRoot>
+    <!-- Generated MCU sources, extracted from the released 6.0.0 sources jar by scripts/fetch-mcu-sources.sh. -->
+    <McuGeneratedSources>$(MSBuildThisFileDirectory)artifacts/mcu-src/commonMain/</McuGeneratedSources>
+  </PropertyGroup>
+</Project>
