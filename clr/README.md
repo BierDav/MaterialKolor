@@ -1,7 +1,7 @@
 # MaterialKolor on the CLR (DotKt)
 
 `material-color-utilities` 6.0.0 (pure Kotlin colour science: HCT, schemes, dynamic colours, quantizers, scoring)
-compiled to .NET IL with [DotKt](https://github.com/tmyt/dotkt) (`DotKt.Sdk.Mpp` 0.9.37), following the
+compiled to .NET IL with [DotKt](https://github.com/tmyt/dotkt) (`DotKt.Sdk.Mpp` 0.9.41), following the
 `tmyt/dotktx.compose` porting pattern.
 
 | Directory | Upstream module | Assembly / package |
