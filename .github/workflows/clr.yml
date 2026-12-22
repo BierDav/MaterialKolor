@@ -57,6 +57,9 @@ jobs:
           dotnet run --no-build -c Release --project tests/utilities-smoke/utilities-smoke.ktproj | tee smoke.log
           grep -q 'SMOKE PASSED' smoke.log
 
+      - name: Verify the compiled code
+        run: python3 clr/scripts/check-il.py clr/artifacts/bin/utilities-smoke/Release/net10.0/DotKtX.MaterialKolor*.dll
+
       - name: Surface errors as annotations
         if: failure()
         working-directory: clr
