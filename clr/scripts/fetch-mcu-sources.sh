@@ -10,7 +10,7 @@ OUT="$CLR/artifacts/mcu-src"
 JAR="$CLR/artifacts/material-color-utilities-$VERSION-sources.jar"
 mkdir -p "$CLR/artifacts"
 if [ ! -f "$JAR" ]; then
-  curl -sSfL -o "$JAR.tmp" "https://repo1.maven.org/maven2/com/materialkolor/material-color-utilities/$VERSION/material-color-utilities-$VERSION-sources.jar"
+  curl -sSfL --retry 8 --retry-all-errors --retry-delay 5 -o "$JAR.tmp" "https://repo1.maven.org/maven2/com/materialkolor/material-color-utilities/$VERSION/material-color-utilities-$VERSION-sources.jar"
   mv "$JAR.tmp" "$JAR"
 fi
 echo "$SHA256  $JAR" | sha256sum -c -
