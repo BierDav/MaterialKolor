@@ -16,19 +16,6 @@ private fun check(name: String, ok: Boolean, detail: Any? = null) {
 
 private fun hex(argb: Int): String = "#" + (argb.toLong() and 0xFFFFFFFFL).toString(16).padStart(8, '0')
 
-private class Dist : Comparable<Dist> {
-    var index = -1
-    var distance = -1.0
-    override fun compareTo(other: Dist): Int = distance.compareTo(other.distance)
-}
-
-private fun probeTimes(x: Double, y: Double): Boolean = x >= 4 * y
-
-private fun probe(name: String, block: () -> Any?) {
-    val r = try { "= " + block() } catch (e: Throwable) { "THREW $e" }
-    println("probe $name $r")
-}
-
 fun main() {
     // HCT round trips for in-gamut sRGB colours.
     for (argb in intArrayOf(0xFF4285F4.toInt(), 0xFFFF0000.toInt(), 0xFF00FF00.toInt(), 0xFF0000FF.toInt(), 0xFF808080.toInt())) {
@@ -60,37 +47,11 @@ fun main() {
 
     // Quantize + score, as used for seed colours from images.
     val pixels = IntArray(1000) { i -> if (i % 3 == 0) 0xFF1E88E5.toInt() else if (i % 3 == 1) 0xFFE53935.toInt() else 0xFF43A047.toInt() }
-    // Not used by Quay. Currently hits a DotKt codegen bug (InvalidCastException Double -> Int32 in
-    // QuantizerWsmeans.kt:129); reported as KNOWN-BUG instead of failing. The probes below narrow the repro.
-    try {
-        val quantized = QuantizerCelebi.quantize(pixels, 8)
-        check("quantize finds 3 colours", quantized.size == 3, quantized.keys.map(::hex))
-        val ranked = Score.score(quantized)
-        check("score ranks colours", ranked.isNotEmpty(), ranked.map(::hex))
-    } catch (e: Throwable) {
-        println("KNOWN-BUG quantize: $e")
-    }
-    probe("x >= 4 * y") { probeTimes(10.0, 2.0) }
-    probe("field >= 4 * y") { val d = Dist(); d.distance = 10.0; d.distance >= 4 * 2.0 }
-    probe("matrix field >= 4 * y") {
-        val m = Array(2) { Array(2) { Dist() } }
-        m[0][1].distance = 10.0
-        val y = 2.0
-        m[0][1].distance >= 4 * y
-    }
-    probe("matrix field, int index var") {
-        val m = Array(2) { Array(2) { Dist() } }
-        val idx = IntArray(1) { 0 }
-        val p = idx[0]
-        var hits = 0
-        for (j in 0 until 2) { if (m[p][j].distance >= 4 * 0.5) continue; hits++ }
-        hits
-    }
-    probe("sorted Array<Comparable>") {
-        val a = Array(3) { i -> Dist().also { it.distance = (3 - i).toDouble(); it.index = i } }
-        a.sort()
-        a.map { it.index }
-    }
+    val quantized = QuantizerCelebi.quantize(pixels, 8)
+    // The value the released JVM artifact returns for these pixels.
+    check("quantize matches the JVM", quantized == mapOf(0xFF987F76.toInt() to 1000), quantized.map { (argb, count) -> hex(argb) + "=" + count })
+    val ranked = Score.score(quantized)
+    check("score ranks colours", ranked.isNotEmpty(), ranked.map(::hex))
 
     if (failures == 0) println("SMOKE PASSED") else { println("SMOKE FAILED ($failures)"); throw IllegalStateException("smoke failed") }
 }
