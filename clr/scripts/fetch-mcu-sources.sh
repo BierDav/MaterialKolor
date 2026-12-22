@@ -18,4 +18,8 @@ rm -rf "$OUT" && mkdir -p "$OUT"
 unzip -q "$JAR" 'commonMain/*' -d "$OUT"
 # The hand-written files (com/materialkolor/**) come from this repository's own source set instead.
 rm -rf "$OUT/commonMain/com"
+# DotKt 0.9.41 gives `Int * Double` inside a comparison the type Int (InvalidCastException), so put the Double first.
+WSMEANS="$OUT/commonMain/quantize/QuantizerWsmeans.kt"
+grep -q '>= 4 \* previousDistance)' "$WSMEANS"
+sed -i.orig 's/>= 4 \* previousDistance)/>= previousDistance * 4)/' "$WSMEANS" && rm "$WSMEANS.orig"
 find "$OUT" -name '*.kt' | wc -l
