@@ -38,6 +38,10 @@ jobs:
           path: ~/.nuget/packages
           key: nuget-${{ runner.os }}-${{ hashFiles('clr/global.json', 'clr/Directory.Build.props') }}
 
+      - name: Download the patched DotKt SDK
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: clr/scripts/fetch-dotkt.sh
       - name: Fetch generated MCU sources (6.0.0 sources jar)
         run: clr/scripts/fetch-mcu-sources.sh
 
