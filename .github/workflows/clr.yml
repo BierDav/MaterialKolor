@@ -59,6 +59,8 @@ jobs:
 
       - name: Verify the compiled code
         run: python3 clr/scripts/check-il.py clr/artifacts/bin/utilities-smoke/Release/net10.0/DotKtX.MaterialKolor*.dll
+      - name: Load every type and run every static initializer
+        run: timeout 180 dotnet run --file clr/scripts/load-types.cs -- clr/artifacts/bin/utilities-smoke/Release/net10.0/DotKtX.MaterialKolor*.dll
 
       - name: Surface errors as annotations
         if: failure()
