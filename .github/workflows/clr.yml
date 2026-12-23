@@ -4,7 +4,7 @@ name: clr
 # DotKtX.MaterialKolor.Utilities nupkg to the rolling prerelease ci-<branch>.
 on:
   push:
-    branches: [clr/dotkt]
+    branches: [clr/trial-4b9d5b8e0]
   workflow_dispatch:
 
 permissions:
@@ -21,7 +21,7 @@ jobs:
     env:
       DOTNET_CLI_TELEMETRY_OPTOUT: '1'
       DOTNET_NOLOGO: '1'
-      VERSION_SUFFIX: bierdav.${{ github.run_number }}
+      VERSION_SUFFIX: main.4b9d5b8e0.${{ github.run_number }}
       # Read by MSBuild; clr/scripts/find-dotkt-bugs.py needs JSON.
       DotKtBirFormat: json
     steps:
@@ -92,7 +92,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          tag="ci-${GITHUB_REF_NAME//\//-}"
+          tag=trial-4b9d5b8e0
           if ! gh release view "$tag" >/dev/null 2>&1; then
             gh release create "$tag" --prerelease --target "$GITHUB_SHA" --title "$tag" \
               --notes "Rolling CI build of DotKtX.MaterialKolor.* from $GITHUB_REF_NAME."
