@@ -6,11 +6,11 @@
 
 ![Maven Central](https://img.shields.io/maven-central/v/com.materialkolor/material-kolor-core)
 [![Kotlin](https://img.shields.io/badge/kotlin-v2.4.21-blue.svg?logo=kotlin)](http://kotlinlang.org)
-[![MCU](https://img.shields.io/badge/mcu-5b3618b-blue)](https://github.com/material-foundation/material-color-utilities/tree/5b3618b16fdc3825e21d5679bafd144662088ea1)
+[![MCU](https://img.shields.io/badge/mcu-fac5217-blue)](https://github.com/material-foundation/material-color-utilities/tree/fac5217ed82f8e9674d4b23e590afd33862fcd2b)
 [![Build](https://github.com/jordond/materialkolor/actions/workflows/ci.yml/badge.svg)](https://github.com/jordond/materialkolor/actions/workflows/ci.yml)
 [![License](https://img.shields.io/github/license/jordond/MaterialKolor)](https://opensource.org/license/mit/)
 
-[![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-1.12.1-blue)](https://github.com/JetBrains/compose-multiplatform)
+[![Compose Multiplatform](https://img.shields.io/badge/Compose%20Multiplatform-1.12.2-blue)](https://github.com/JetBrains/compose-multiplatform)
 ![badge-android](http://img.shields.io/badge/platform-android-6EDB8D.svg?style=flat)
 ![badge-ios](http://img.shields.io/badge/platform-ios-CDCDCD.svg?style=flat)
 ![badge-desktop](http://img.shields.io/badge/platform-desktop-DB413D.svg?style=flat)
@@ -45,7 +45,7 @@ Pick the artifact for your UI toolkit. Each adapter brings in `material-kolor-co
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("com.materialkolor:material-kolor-material3:6.0.0")
+            implementation("com.materialkolor:material-kolor-material3:6.1.0")
         }
     }
 }
@@ -55,7 +55,7 @@ Or with a version catalog:
 
 ```toml
 [versions]
-materialKolor = "6.0.0"
+materialKolor = "6.1.0"
 
 [libraries]
 materialKolor-material3 = { module = "com.materialkolor:material-kolor-material3", version.ref = "materialKolor" }
