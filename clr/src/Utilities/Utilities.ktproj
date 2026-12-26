@@ -1,0 +1,28 @@
+<Project Sdk="DotKt.Sdk.Mpp">
+  <!-- material-color-utilities commonMain compiled unchanged: the generated MCU sources of the 6.0.0 release
+       plus this repository's hand-written material-color-utilities/src/commonMain. clrMain holds CLR-only shims. -->
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <AssemblyName>$(DotKtXMaterialKolorUtilitiesName)</AssemblyName>
+    <PackageId>$(DotKtXMaterialKolorUtilitiesName)</PackageId>
+    <IsPackable>true</IsPackable>
+    <Version>$(DotKtXMaterialKolorVersion)</Version>
+    <Authors>BierDav,Jordon de Hoog,Google</Authors>
+    <Description>CLR port of MaterialKolor material-color-utilities $(MaterialKolorUpstreamVersion) for DotKt.</Description>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+    <DotKtKotcOptions>-Xexpect-actual-classes -opt-in=kotlin.ExperimentalMultiplatform</DotKtKotcOptions>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <KotlinCompile Include="$(McuGeneratedSources)**/*.kt;$(MaterialKolorRoot)material-color-utilities/src/commonMain/kotlin/**/*.kt" />
+    <DotKtCommon Include="commonShim/kotlin/**/*.kt;$(McuGeneratedSources)**/*.kt;$(MaterialKolorRoot)material-color-utilities/src/commonMain/kotlin/**/*.kt" />
+  </ItemGroup>
+
+  <Target Name="CheckMcuSources" BeforeTargets="PrepareForBuild">
+    <Error Condition="!Exists('$(McuGeneratedSources)hct/Hct.kt')" Text="Run clr/scripts/fetch-mcu-sources.sh first." />
+  </Target>
+
+  <ItemGroup>
+    <None Include="../../../LICENSE" Pack="true" PackagePath="/" />
+  </ItemGroup>
+</Project>
